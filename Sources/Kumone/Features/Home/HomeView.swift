@@ -354,7 +354,8 @@ struct HomeView: View {
                 HStack(spacing: 16) {
                     ForEach(0..<3, id: \.self) { _ in
                         SkeletonView(cornerRadius: Theme.Radius.large)
-                            .frame(width: 230, height: 132)
+                            .frame(width: FeatureCard.designWidth,
+                                   height: FeatureCard.designHeight)
                     }
                 }
             }
@@ -730,13 +731,13 @@ struct FeatureCard: View {
     var dailyPlatform: MusicPlatform?
     var showsDate = false
     @State private var artwork: PlatformImage?
-    /// 卡片宽度。推荐页横屏时传入半栏内可分到的宽度，其余场合保持 230pt；
-    /// 高度、内边距、圆角按 `width/230` 同比缩放，字号只按 `textK` 小幅收，
+    /// 卡片宽度。推荐页横屏时传入半栏内可分到的宽度，其余场合保持 250pt；
+    /// 高度、内边距、圆角按 `width/250` 同比缩放，字号只按 `textK` 小幅收，
     /// 保证半屏里文字仍然读得清。
     var width: CGFloat = FeatureCard.designWidth
 
-    static let designWidth: CGFloat = 230
-    private static let designHeight: CGFloat = 132
+    static let designWidth: CGFloat = 250
+    private static let designHeight: CGFloat = 334
     private var k: CGFloat { width / FeatureCard.designWidth }
     private var height: CGFloat { FeatureCard.designHeight * k }
     private var cornerRadius: CGFloat { Theme.Radius.large * min(1, k) }
