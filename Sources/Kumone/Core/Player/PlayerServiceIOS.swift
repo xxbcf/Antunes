@@ -7,6 +7,30 @@ import OSLog
 import UIKit
 #endif
 
+/// App Intents 只能访问公开入口；播放/暂停动作统一走这里。
+@MainActor
+public enum AntunesPlaybackBridge {
+    public static var isPlaying: Bool { PlayerService.shared.isPlaying }
+    public static var hasCurrentTrack: Bool { PlayerService.shared.hasCurrentTrack }
+
+    public static func play() {
+        guard PlayerService.shared.hasCurrentTrack,
+              !PlayerService.shared.isPlaying else { return }
+        PlayerService.shared.togglePlayPause()
+    }
+
+    public static func pause() {
+        guard PlayerService.shared.hasCurrentTrack,
+              PlayerService.shared.isPlaying else { return }
+        PlayerService.shared.pause()
+    }
+
+    public static func togglePlayPause() {
+        guard PlayerService.shared.hasCurrentTrack else { return }
+        PlayerService.shared.togglePlayPause()
+    }
+}
+
 @MainActor
 final class PlayerService: ObservableObject {
     static let shared = PlayerService()
