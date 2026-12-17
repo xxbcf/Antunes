@@ -737,7 +737,7 @@ struct FeatureCard: View {
     var width: CGFloat = FeatureCard.designWidth
 
     static let designWidth: CGFloat = 250
-    private static let designHeight: CGFloat = 334
+    fileprivate static let designHeight: CGFloat = 334
     private var k: CGFloat { width / FeatureCard.designWidth }
     private var height: CGFloat { FeatureCard.designHeight * k }
     private var cornerRadius: CGFloat { Theme.Radius.large * min(1, k) }
