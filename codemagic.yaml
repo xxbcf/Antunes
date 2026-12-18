@@ -1,6 +1,6 @@
 workflows:
   antunes-ios-unsigned:
-    name: Antunes iOS 未签名 IPA
+    name: Antunes iOS 4.3 未签名 IPA
     instance_type: mac_mini_m2
     max_build_duration: 90
     environment:
@@ -9,6 +9,21 @@ workflows:
         SCHEME: Antunes
         PRODUCT_NAME: Antunes
     scripts:
+      - name: Sync upstream 4.3 and apply custom patches
+        script: |
+          set -euo pipefail
+          mkdir -p /tmp/antunes-4.3-patches
+          cp antunes-4.3-*.patch /tmp/antunes-4.3-patches/
+
+          git fetch https://github.com/Anyu1014/Antunes.git 4.3
+          git reset --hard FETCH_HEAD
+
+          for patch in /tmp/antunes-4.3-patches/*.patch; do
+            echo "Applying $(basename "$patch")"
+            git apply --whitespace=fix "$patch"
+          done
+
+          git status --short
       - name: Build unsigned app
         script: |
           set -euo pipefail
